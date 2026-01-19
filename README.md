@@ -192,6 +192,21 @@ for (const artifact of activity.artifacts) {
 }
 ```
 
+### Accessing Environment Variables
+
+If you have configured secure environment variables for your source in the Jules dashboard, you can enable access to them in your session.
+
+```typescript
+const session = await jules.session({
+  prompt: 'Deploy the application using the production credentials.',
+  source: {
+    github: 'your-org/your-repo',
+    branch: 'main',
+    environmentVariablesEnabled: true, // Enable access to dashboard env vars
+  },
+});
+```
+
 ### Repoless Sessions
 
 Create sessions without a GitHub repo for general coding tasks, code review, or learning.

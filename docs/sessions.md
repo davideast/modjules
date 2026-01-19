@@ -57,6 +57,24 @@ console.log(`Session finished with state: ${outcome.state}`);
 - **Observability:** When you want to stream activities to a UI or log as they happen.
 - **Safety:** It defaults to requiring human approval before code changes are applied.
 
+## Accessing Environment Variables
+
+If you have configured secure environment variables for your source in the Jules dashboard, you can enable access to them by setting the `environmentVariablesEnabled` property to `true` in the source configuration.
+
+This applies to both `jules.run()` and `jules.session()`.
+
+```typescript
+const session = await jules.session({
+  prompt: 'Deploy the application using the production credentials.',
+  source: {
+    github: 'your-org/your-repo',
+    branch: 'main',
+    // Enable access to dashboard env vars
+    environmentVariablesEnabled: true,
+  },
+});
+```
+
 ## `run` vs. `session`: Which to Choose?
 
 | Use Case                              | Method            | Why                                                                           |
